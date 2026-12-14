@@ -11,6 +11,7 @@ gasper = random.randint(0, 100)
 # Function to open the new window
 
 #                                       put gasoline here
+from Fuel import open_new_window
 
 # Welcome message
 welcome_label = tk.Label(
@@ -45,7 +46,7 @@ start_button = tk.Button(
     fg="white",
     padx=0,
     pady=0,
-    #                                       command = open_new_window
+    command = open_new_window()
 )
 
 start_button.pack(pady=120)
