@@ -4,6 +4,7 @@ import random
 import Fuel
 import Weather
 import Time
+import Speed
 
 window = tk.Tk()
 
@@ -65,10 +66,12 @@ def open_dashboard():
     )
 
     title.pack(pady=60)
-
-    Fuel.show_fuel(dashboard, gasper)
-
+    
+    # FUEL
+    update_fuel = Fuel.show_fuel(dashboard, gasper)
+    # SPEED
+    Speed.show_speed(dashboard, gasper, update_fuel)
+    # WEATHER
     Weather.show_weather(dashboard)
-
 
 window.mainloop()

@@ -5,7 +5,7 @@ def show_fuel(new_window, gasper):
 
     gas = tk.Label(
         new_window,
-        text="Gas = " + str(gasper) + "%",
+        text="Gas = " + str(int(gasper)) + "%",
         font=("Arial", 30, "bold"),
         fg="white",
         bg="#101820"
@@ -13,14 +13,24 @@ def show_fuel(new_window, gasper):
 
     gas.pack(pady=10)
 
-    if gasper < 21:
+    gaslow = tk.Label(
+        new_window,
+        text="",
+        font=("Arial", 25, "bold"),
+        fg="red",
+        bg="#101820"
+    )
 
-        gaslow = tk.Label(
-            new_window,
-            text="Gas needs refilled",
-            font=("Arial", 30, "bold"),
-            fg="white",
-            bg="#101820"
+    gaslow.pack(pady=5)
+
+    def update_fuel(new_gas):
+        gas.config(
+            text="Gas = " + str(int(new_gas)) + "%"
         )
 
-        gaslow.pack(pady=10)
+        if new_gas < 21:
+            gaslow.config(text="Gas needs refilled!")
+        else:
+            gaslow.config(text="")
+
+    return update_fuel
