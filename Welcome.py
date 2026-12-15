@@ -1,19 +1,18 @@
-import tkinter as tk
 
-# Create the main window
+import tkinter as tk
+import random
+import Fuel
+import Weather
+import Time
+
 window = tk.Tk()
 
 window.title("Car Welcome Screen")
 window.geometry("1920x1080")
 window.configure(bg="#101820")
-import random
+
 gasper = random.randint(0, 100)
-# Function to open the new window
 
-#                                       put gasoline here
-from Fuel import open_new_window
-
-# Welcome message
 welcome_label = tk.Label(
     window,
     text="WELCOME",
@@ -24,8 +23,6 @@ welcome_label = tk.Label(
 
 welcome_label.pack(pady=30)
 
-
-# Driver message
 driver_label = tk.Label(
     window,
     text="Your journey starts here!",
@@ -36,21 +33,42 @@ driver_label = tk.Label(
 
 driver_label.pack(pady=20)
 
-
-# Start button
 start_button = tk.Button(
     window,
     text="START YOUR JOURNEY",
     font=("Arial", 64, "bold"),
     bg="#1687C9",
     fg="white",
-    padx=0,
-    pady=0,
-    command = open_new_window()
+    command=lambda: open_dashboard()
 )
 
 start_button.pack(pady=120)
 
 
-# Keep the window running
+def open_dashboard():
+    dashboard = tk.Toplevel(window)
+
+    dashboard.title("Dashboard")
+    dashboard.geometry("1920x1080")
+    dashboard.configure(bg="#101820")
+
+    window.withdraw()
+
+    dashboard.protocol("WM_DELETE_WINDOW", window.destroy)
+    Time.show_time(dashboard)
+    title = tk.Label(
+        dashboard,
+        text="WELCOME TO YOUR DASHBOARD",
+        font=("Arial", 80, "bold"),
+        fg="white",
+        bg="#101820"
+    )
+
+    title.pack(pady=60)
+
+    Fuel.show_fuel(dashboard, gasper)
+
+    Weather.show_weather(dashboard)
+
+
 window.mainloop()
